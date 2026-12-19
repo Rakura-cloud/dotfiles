@@ -1,0 +1,18 @@
+[package]
+name = "hypr-gtk3"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hypr-scripts = { path = ".." }
+gtk = "0.18"
+gtk-layer-shell = "0.8"
+serde_json = "1"
+libc = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

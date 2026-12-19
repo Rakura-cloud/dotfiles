@@ -7,11 +7,12 @@ Arch Linux + Hyprland (Lua config) setup.
 | `hypr/`, `waybar/`, `swaync/`, `nwg-dock-hyprland/`, `ghostty/`, `nvim/` (LazyVim), `btop/`, `lazygit/`, `gtk-3.0/`, `gtk-4.0/`, `qt6ct/`, `vicinae/`, `tuios/` | `~/.config/<name>/` |
 | `mimeapps.list` | `~/.config/mimeapps.list` |
 | `.zshrc`, `.p10k.zsh` | `~/` |
+| `hypr-scripts-rs/` | Rust ports of the `hypr/scripts` Python scripts (screenshot snip, power menu, dock, media, weather, workspaces, window cycle). Not installed by the command below; build with `cargo build --release` (plus `gtk3/`, `gtk4/`). |
 
 Install (copies, backs nothing up):
 
 ```sh
-for d in */; do cp -r "$d" ~/.config/; done
+for d in */; do [ "$d" = hypr-scripts-rs/ ] || cp -r "$d" ~/.config/; done
 cp mimeapps.list ~/.config/; cp .zshrc .p10k.zsh ~/
 ```
 
