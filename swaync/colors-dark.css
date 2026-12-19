@@ -1,0 +1,16 @@
+/* SwayNC colours - DARK (Flat Remix Blue Darkest), monochrome */
+
+:root {
+  --cc-bg: rgba(13, 13, 13, 0.92);
+  --noti-border-color: rgba(255, 255, 255, 0.15);
+  --noti-bg: 13, 13, 13;
+  --noti-bg-alpha: 0.92;
+  --noti-bg-darker: rgb(8, 8, 8);
+  --noti-bg-hover: rgb(32, 32, 32);
+  --noti-bg-focus: rgba(255, 255, 255, 0.08);
+  --noti-close-bg: rgba(255, 255, 255, 0.10);
+  --noti-close-bg-hover: rgba(255, 255, 255, 0.20);
+  --text-color: rgb(255, 255, 255);
+  --text-color-disabled: rgba(255, 255, 255, 0.5);
+  --bg-selected: rgba(255, 255, 255, 0.6);
+}

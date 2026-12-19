@@ -1,0 +1,4 @@
+/* Dock colours - DARK (Flat Remix Blue Darkest), monochrome like Waybar */
+
+@define-color bg rgba(13, 13, 13, 0.60);
+@define-color fg #ffffff;

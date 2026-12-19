@@ -1,0 +1,24 @@
+# Flat Remix Blue Darkest - matches the GTK theme
+background = #0d0d0d
+foreground = #eeeeec
+cursor-color = #2777ff
+cursor-text = #ffffff
+selection-background = #2777ff
+selection-foreground = #ffffff
+
+palette = 0=#1f1f1f
+palette = 1=#f0544c
+palette = 2=#3ec97a
+palette = 3=#f5c542
+palette = 4=#2777ff
+palette = 5=#b16cf0
+palette = 6=#2ec4d6
+palette = 7=#d0d0ce
+palette = 8=#5c5c5c
+palette = 9=#ff6e66
+palette = 10=#5ee39a
+palette = 11=#ffd866
+palette = 12=#5c9bff
+palette = 13=#c994ff
+palette = 14=#5fdcea
+palette = 15=#ffffff

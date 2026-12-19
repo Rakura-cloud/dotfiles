@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Agent mode menu (custom/agent-mode in config.jsonc); ids map to menu-actions there -->
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child><object class="GtkMenuItem" id="off"><property name="label">Off</property></object></child>
+    <child><object class="GtkMenuItem" id="on"><property name="label">On (always awake)</property></object></child>
+    <child><object class="GtkSeparatorMenuItem" id="sep"/></child>
+    <child><object class="GtkMenuItem" id="smart5"><property name="label">Intelligent: 5 min after response</property></object></child>
+    <child><object class="GtkMenuItem" id="smart10"><property name="label">Intelligent: 10 min after response</property></object></child>
+    <child><object class="GtkMenuItem" id="smart30"><property name="label">Intelligent: 30 min after response</property></object></child>
+    <child><object class="GtkMenuItem" id="smart60"><property name="label">Intelligent: 1 h after response</property></object></child>
+  </object>
+</interface>

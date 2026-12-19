@@ -1,0 +1,12 @@
+[Default Applications]
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+image/png=org.gnome.Loupe.desktop
+x-scheme-handler/t3code=com.t3tools.T3Code.desktop
+text/html=ardia.desktop
+x-scheme-handler/http=ardia.desktop
+x-scheme-handler/https=ardia.desktop
+x-scheme-handler/about=ardia.desktop
+x-scheme-handler/unknown=ardia.desktop
+
+[Added Associations]
+image/png=org.gnome.Loupe.desktop;

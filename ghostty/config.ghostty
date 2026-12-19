@@ -1,0 +1,22 @@
+# ================================================================
+#  GHOSTTY
+#  https://ghostty.org/docs/config/reference
+# ================================================================
+
+# Follows the system dark/light mode (SUPER + SHIFT + M)
+# Themes live in ~/.config/ghostty/themes/
+theme = light:flat-remix-light,dark:flat-remix-dark
+
+font-family = JetBrainsMono Nerd Font
+font-size = 11
+
+
+# Shell
+command = /usr/bin/zsh
+
+# Cursor: white block (no bar at the prompt)
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+cursor-color = #ffffff
+cursor-text = #000000

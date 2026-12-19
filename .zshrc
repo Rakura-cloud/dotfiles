@@ -1,47 +1,68 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
+#
+# ~/.zshrc
+#
+
+# Powerlevel10k instant prompt: keep this near the top.
+# Anything that needs console input (password prompts, [y/n]) goes above it.
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /home/radoslav/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source ~/powerlevel10k/powerlevel10k.zsh-theme
+export PATH="$HOME/.local/bin:$PATH"
 
-alias ff="fzf --preview 'bat --style=numbers --color=always --line-range :500 {}'" 
-alias cl="clear"
-alias ls="eza"
-alias lla="eza -l -a"
-alias ll="eza -l"
-alias llt="eza -l -T"
-alias tt="eza -T"
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt share_history hist_ignore_dups hist_ignore_space
 
-alias dev="cd ~/Developer"
-alias des="cd ~/Desktop"
-alias dow="cd ~/Downloads"
-alias pic="cd ~/Pictures"
-alias vid="cd ~/Videos"
-alias mus="cd ~/Music"
+# Completion (case-insensitive, menu selection with arrow keys)
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+zstyle ':completion:*' menu select
 
-alias vi="nvim"
-alias vim="nvim"
-alias fvi='bash -c "nvim \$(fzf --preview '\''bat --style=numbers --color=always --line-range :500 {}'\'')"'
+setopt autocd   # type a directory name to cd into it
 
-alias sshconf="nvim .ssh/config"
-alias zshconf="nvim ~/.zshrc"
-alias nvimconf="nvim ~/.config/nvim/init.lua"
+# Keys: emacs-style line editing; Up/Down search history by what's typed
+bindkey -e
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
+bindkey '^[[1;5C' forward-word    # Ctrl+Right
+bindkey '^[[1;5D' backward-word   # Ctrl+Left
 
-alias zshreload="source ~/.zshrc"
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
 
-alias tsui="sudo tsui"
+alias claude='claude --dangerously-skip-permissions'
 
-# for Arch Hyprland
-alias dp=display-tui
+alias cl='clear'
+alias dow='cd ~/Downloads'
+alias pro='cd ~/Projects'
+alias doc='cd ~/Documents'
 
-# for Python venv
-alias venv="source venv/bin/activate"
+# Plugins (pacman: zsh-autosuggestions zsh-syntax-highlighting)
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+# Prompt: Powerlevel10k (git clone in ~/.local/share/powerlevel10k)
+# Run `p10k configure` to change its look; it writes ~/.p10k.zsh
+source ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme
+[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
+# Syntax highlighting must be sourced last
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null
+
+# opencode
+export PATH=/home/radoslav/.opencode/bin:$PATH
+
+# Default editor
+export EDITOR=nvim VISUAL=nvim
+
+# Show an image in the terminal (works inside tuios panes)
+alias icat="kitten icat"
+[ -f ~/.config/hass/env ] && source ~/.config/hass/env

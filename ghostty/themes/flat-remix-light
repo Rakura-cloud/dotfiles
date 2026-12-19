@@ -1,0 +1,24 @@
+# Flat Remix Blue Light - matches the GTK theme
+background = #fafafa
+foreground = #3b3f47
+cursor-color = #2777ff
+cursor-text = #ffffff
+selection-background = #2777ff
+selection-foreground = #ffffff
+
+palette = 0=#3b3f47
+palette = 1=#d72638
+palette = 2=#1f9d55
+palette = 3=#b7791f
+palette = 4=#2777ff
+palette = 5=#8e44ad
+palette = 6=#138d9e
+palette = 7=#d9d9d9
+palette = 8=#7d8089
+palette = 9=#e53e4f
+palette = 10=#27ae60
+palette = 11=#d69e2e
+palette = 12=#4a8cff
+palette = 13=#a55cc7
+palette = 14=#17a2b8
+palette = 15=#ebebeb

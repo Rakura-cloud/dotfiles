@@ -1,0 +1,29 @@
+/* Current Flat-Remix theme (theme.css is relinked by ~/.config/hypr/scripts/theme-toggle.sh) */
+@import url("theme.css");
+
+/* window buttons: show Paper icons instead of Flat-Remix's colored dots */
+windowcontrols button.minimize image,
+windowcontrols button.maximize image,
+windowcontrols button.close image,
+windowcontrols button.minimize image:hover,
+windowcontrols button.maximize image:hover,
+windowcontrols button.close image:hover,
+windowcontrols button.minimize image:backdrop,
+windowcontrols button.maximize image:backdrop,
+windowcontrols button.close image:backdrop {
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+
+windowcontrols button {
+  min-height: 24px;
+  min-width: 24px;
+  margin: 0 2px;
+}
+
+/* solid, unified top: Flat-Remix paints a semi-transparent 46px band that lets
+   the wallpaper show through and doesn't match the headerbar height */
+window.background {
+  background: @view_bg_color;
+}

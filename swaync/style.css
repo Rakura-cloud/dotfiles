@@ -1,0 +1,28 @@
+/* ================================================================
+   SWAYNC - style
+   SwayNC loads its default style (/etc/xdg/swaync/style.css) first,
+   this file only recolours and tweaks it.
+   Colours come from colors.css, a link to colors-dark.css or
+   colors-light.css switched by SUPER + SHIFT + M
+   ================================================================ */
+
+@import url("colors.css");
+
+:root {
+  --border-radius: 6px;
+  --notification-shadow: none;
+  --notification-icon-size: 48px;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font Propo", sans-serif;
+}
+
+/* No lighter frame around the keyboard-selected notification
+   (the first one is selected whenever the panel opens) */
+.notification-row:focus,
+.notification-group:focus {
+  background: transparent;
+}

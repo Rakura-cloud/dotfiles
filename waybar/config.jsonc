@@ -1,206 +1,473 @@
+// ================================================================
+//  WAYBAR - config (modules and what they show)
+//  Styling lives in style.css, colours in colors-dark/light.css
+//  Icons need a Nerd Font (ttf-jetbrains-mono-nerd)
+// ================================================================
 {
-  "reload_style_on_change": true,
   "layer": "top",
   "position": "top",
+  "height": 30,
   "spacing": 0,
-  "height": 26,
-  "modules-left": ["hyprland/workspaces"],
+
+  "modules-left": [
+    "custom/ws#w1",
+    "custom/ws#w2",
+    "custom/ws#w3",
+    "custom/ws#w4",
+    "custom/ws#w5",
+    "custom/ws#w6",
+    "custom/ws#w7",
+    "custom/ws#w8",
+    "custom/ws#w9",
+    "custom/ws#w10",
+    "group/active-window",
+  ],
   "modules-center": [
-    "clock",
-    "custom/update",
-    "custom/screenrecording-indicator",
-    "custom/weather"
+    "image#media-cover",
+    "custom/notification",
+    "clock#time",
+    "clock#date",
+    "custom/weather",
+    "custom/bell-spacer",
+    "custom/media-spacer",
   ],
   "modules-right": [
-    "group/system-stats",
-    "group/system-tools"
-   ],
-  "hyprland/workspaces": {
-    "on-click": "activate",
-    "format": "{icon}",
-    "format-icons": {
-      "default": "",
-      "1": "1",
-      "2": "2",
-      "3": "3",
-      "4": "4",
-      "5": "5",
-      "6": "6",
-      "7": "7",
-      "8": "8",
-      "9": "9",
-      "active": "",
-    },
-    "persistent-workspaces": {
-      "1": [],
-      "2": [],
-      "3": [],
-      "4": [],
-      "5": []
-    }
+    "group/extras",
+    "group/controls",
+    "group/connections",
+    "battery",
+  ],
+
+  // ---------------------------------------------------------------
+  //  Left
+  // ---------------------------------------------------------------
+  // Workspace numbers: 1-5 always, higher ones only while in use. Own buttons
+  // instead of hyprland/workspaces, whose click ("dispatch workspace N") does
+  // nothing with a Lua config. Kept up to date by workspaces.py watch
+  // (started from hypr/conf/autostart.lua)
+  "custom/ws#w1": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 1",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
   },
 
-  "cpu": {
-    "interval": 5,
-    "format": "󰍛  {usage}%",
-    "on-click": "$TERMINAL -e btop"
-  },
-  "memory": {
-    "interval": 5,
-    "format": "{}%"
-  },
-  
-  "temperature": {
-    "interval": 5,
-    "critical-threshold": 80,
-    "format": "{icon} {temperatureC}°C",
-    "format-icons": ["", "", "", "", ""]
-  },
-  "backlight": {
-        "interval": 5,
-        "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["󰃞", "󰃟", "󰃠"]
-    },
-
-  "custom/omarchy": {
-    "format": "<span font='omarchy'>\ue900</span>",
-    "on-click": "omarchy-menu",
-    "tooltip-format": "Omarchy Menu\n\nSuper + Alt + Space"
-  },
-  "custom/update": {
-    "format": "",
-    "exec": "omarchy-update-available",
-    "on-click": "omarchy-launch-floating-terminal-with-presentation omarchy-update",
-    "tooltip-format": "Omarchy update available",
-    "signal": 7,
-    "interval": 3600
+  "custom/ws#w2": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 2",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 2 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
   },
 
-  "clock": {
-    "format": "{:L%A %H:%M}",
-    "format-alt": "{:L%d %B W%V %Y}",
-    "tooltip": true,
-    "tooltip-format": "<span>{calendar}</span>",
-    "calendar": {
-      "mode": "month",
-      "format": {
-        "months": "<span color='#ff6699'><b>{}</b></span>",
-        "days": "<span color='#cdd6f4'><b>{}</b></span>",
-        "weekdays": "<span color='#7CD37C'><b>{}</b></span>",
-        "today": "<span color='#ffcc66'><b>{}</b></span>"
-        },
-    },
-    "on-click-right": "omarchy-cmd-tzupdate"
-  },
-  "network": {
-    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
-    "format": "{icon}",
-    "format-wifi": "{icon}",
-    "format-ethernet": "󰀂",
-    "format-disconnected": "󰤮",
-    "tooltip-format-wifi": "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
-    "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
-    "tooltip-format-disconnected": "Disconnected",
-    "interval": 3,
-    "spacing": 1,
-    "on-click": "omarchy-launch-wifi"
-  },
-  "battery": {
-    "format": "{icon} {capacity}%",
-    "format-discharging": "{icon} {capacity}%",
-    "format-charging": "{icon} {capacity}%",
-    "format-plugged": " {capacity}%",
-    "format-icons": {
-      "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
-      "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
-    },
-    "format-full": "󰂅  {capacity}%",
-    "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}%",
-    "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%",
-    "interval": 5,
-    "on-click": "omarchy-menu power",
-    "states": {
-      "warning": 20,
-      "critical": 10
-    }
-  },
-  "bluetooth": {
-    "format": "",
-    "format-disabled": "󰂲",
-    "format-connected": "",
-    "tooltip-format": "Devices connected: {num_connections}",
-    "on-click": "blueberry"
-  },
-  "pulseaudio#output": {
-    "scroll-step": 5,
-    "format": "{icon}",
-    "format-bluetooth": "󰂯 {icon}",
-    "format-bluetooth-muted": "󰂯 󰝟",
-    "format-muted": "󰝟",
-    "format-icons": {
-      "headphone": "󰋋",
-      "hands-free": "󰋎",
-      "headset": "󰋎",
-      "phone": "󰏲",
-      "portable": "󰏲",
-      "car": "󰄋",
-      "default": ["󰕿", "󰖀", "󰕾"]
-      },
-    "on-click": "$TERMINAL --class=Wiremix -e wiremix",
-    },
-
-  "custom/weather": {
-    "format": "{}°",
-    "tooltip": true,
-    "interval": 3600,
-    "exec": "wttrbar --location Bratislava --nerd",
-    "return-type": "json"
-  },
- 
-  "group/system-stats": {
-    "orientation": "inherit",
-    "modules": [
-      "cpu",
-      "memory",
-      "temperature"
-    ]
+  "custom/ws#w3": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 3",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 3 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
   },
 
-  "group/system-tools": {
-    "orientation": "inherit",
-    "modules": [
-      "group/tray-expander",
-      "bluetooth",
-      "network",
-      "pulseaudio#output",
-      "battery"
-      ]
+  "custom/ws#w4": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 4",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 4 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
   },
 
-  "group/tray-expander": {
-    "orientation": "inherit",
+  "custom/ws#w5": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 5",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 5 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
+  },
+
+  "custom/ws#w6": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 6",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 6 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
+  },
+
+  "custom/ws#w7": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 7",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 7 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
+  },
+
+  "custom/ws#w8": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 8",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 8 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
+  },
+
+  "custom/ws#w9": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 9",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 9 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
+  },
+
+  "custom/ws#w10": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/workspaces.py show 10",
+    "interval": "once",
+    "signal": 9,
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 10 })'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
+  },
+
+  // Active window title - hovering it shows Close / Hide / Window in its
+  // place. Hidden windows come back when focused (dock click), see
+  // hypr/conf/misc.lua
+  "group/active-window": {
+    "orientation": "horizontal",
     "drawer": {
-      "transition-duration": 600,
-      "children-class": "tray-group-item"
+      "transition-duration": 0, // fades are in style.css
+      "transition-left-to-right": true,
+      "children-class": "window-action",
     },
-    "modules": ["custom/expand-icon", "tray"]
+    "modules": [
+      "hyprland/window",
+      "custom/win-close",
+      "custom/win-hide",
+      "custom/win-window",
+    ],
   },
 
-  "custom/expand-icon": {
-    "format": " ",
-    "tooltip": false
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 50,
+    "separate-outputs": true,
   },
 
-  "custom/screenrecording-indicator": {
-    "on-click": "omarchy-cmd-screenrecord",
-    "exec": "$OMARCHY_PATH/default/waybar/indicators/screen-recording.sh",
-    "signal": 8,
-    "return-type": "json"
+  "custom/win-close": {
+    "format": "<span color='#ff5f57'>\uf00d Close</span>",
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.window.close()'",
   },
+
+  "custom/win-hide": {
+    "format": "<span alpha='60%'>\uf2d1</span> Hide",
+    "tooltip": false,
+    "on-click": "hyprctl dispatch 'hl.dsp.window.move({ workspace = \"special:minimized\", follow = false })'",
+  },
+
+  "custom/win-window": {
+    "format": "<span alpha='60%'>\uf2d0</span> Window",
+    "tooltip": false,
+    "on-click": "~/.config/hypr/scripts/window-toggle.sh",
+  },
+
+  // ---------------------------------------------------------------
+  //  Center - album cover + notification bell on the left of the clock, weather on its
+  //  right; the cover and bell spacers mirror them on the right (same CSS width), so
+  //  time + date + weather stay centred as one group
+  // ---------------------------------------------------------------
+  // Notifications (Hokum, no history): crossed bell while do not disturb is on,
+  // hidden otherwise
+  "custom/notification": {
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "<span size='90%' letter_spacing='2048'>\uf0f3</span>",
+      "none": "",
+      "dnd-notification": "<span size='90%' letter_spacing='2048'>\uf1f6</span>",
+      "dnd-none": "",
+      "inhibited-notification": "<span size='90%' letter_spacing='2048'>\uf0f3</span>",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "<span size='90%' letter_spacing='2048'>\uf1f6</span>",
+      "dnd-inhibited-none": "",
+    },
+    "return-type": "json",
+    "exec-if": "which hokum",
+    "exec": "~/.config/hypr/scripts/hokum-bell.sh",
+    "on-click": "hokum dnd toggle",
+    "on-click-right": "hokum dismiss --all",
+    "tooltip": false,
+    "escape": true,
+  },
+
+  // Media (hidden while no player exists): album cover; hovering it opens the
+  // controls popup (media-widget.py), clicking it plays / pauses
+  "image#media-cover": {
+    "exec": "~/.config/hypr/scripts/media-status.py cover",
+    "interval": 2,
+    "size": 14,
+    "on-click": "~/.config/hypr/scripts/media-status.py toggle",
+    "tooltip": false,
+  },
+
+  // Invisible, as wide as the cover, shown only while it is
+  "custom/media-spacer": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/media-status.py spacer",
+    "interval": 2,
+    "tooltip": false,
+  },
+
+  // Invisible, as wide as the bell, shown only while the bell is
+  "custom/bell-spacer": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/media-status.py bell-spacer",
+    "interval": 1,
+    "tooltip": false,
+  },
+
+  // Weather for the current location (hidden without network data); click
+  // opens GNOME Weather.
+  "custom/weather": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/weather.py",
+    "interval": 600,
+    "on-click": "gnome-weather",
+    "tooltip": true,
+  },
+
+  // Time opens GNOME Clocks, date (with calendar tooltip) opens GNOME Calendar
+  "clock#time": {
+    "format": "{:%H:%M}",
+    "tooltip": false,
+    "on-click": "gnome-clocks",
+  },
+
+  "clock#date": {
+    "locale": "sk_SK.utf8",
+    "format": "{:L%a %e.%b}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "weeks-pos": "left",
+      "format": { "today": "<span color='#ffffff'><b><u>{}</u></b></span>" },
+    },
+    "on-click": "gnome-calendar",
+  },
+
+  // ---------------------------------------------------------------
+  //  Right - agent mode (SUPER + SHIFT + U cycles): always shown, first in the controls pill, left of the keyboard layout. Click opens
+  //  the menu (off / on / intelligent + minutes), right-click cycles.
+  //  agent-mode.sh refreshes it with signal 10
+  // ---------------------------------------------------------------
+  "custom/agent-mode": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/agent-mode.sh waybar",
+    "interval": 30,
+    "signal": 10,
+    "menu": "on-click",
+    "menu-file": "~/.config/waybar/agent-menu.xml",
+    "menu-actions": {
+      "off": "~/.config/hypr/scripts/agent-mode.sh set off",
+      "on": "~/.config/hypr/scripts/agent-mode.sh set on",
+      "smart5": "~/.config/hypr/scripts/agent-mode.sh set smart 5",
+      "smart10": "~/.config/hypr/scripts/agent-mode.sh set smart 10",
+      "smart30": "~/.config/hypr/scripts/agent-mode.sh set smart 30",
+      "smart60": "~/.config/hypr/scripts/agent-mode.sh set smart 60",
+    },
+    "on-click-right": "~/.config/hypr/scripts/agent-mode.sh toggle",
+  },
+
+  // ---------------------------------------------------------------
+  //  Right - groups (each one is a pill in style.css)
+  // ---------------------------------------------------------------
+  // Tray drawer (chevron) + system stats drawer, side by side
+  "group/extras": {
+    "orientation": "horizontal",
+    "modules": ["group/tray-drawer", "group/system"],
+  },
+
+  // Collapsed to one icon - tap it to show CPU / RAM / network speed
+  "group/system": {
+    "orientation": "horizontal",
+    "drawer": {
+      "click-to-reveal": true,
+      "transition-duration": 250,
+      "transition-left-to-right": false,
+      "children-class": "system-info",
+    },
+    "modules": ["custom/system", "cpu", "memory", "network#speed"],
+  },
+
+  "custom/system": {
+    "format": "<span alpha='60%' letter_spacing='2048'>\uf233</span>",
+    "tooltip-format": "Tap to show system info",
+  },
+
+  "group/controls": {
+    "orientation": "horizontal",
+    "modules": ["custom/agent-mode", "hyprland/language", "backlight", "pulseaudio"],
+  },
+
+  "group/connections": {
+    "orientation": "horizontal",
+    "modules": ["bluetooth", "network#wifi"],
+  },
+
+  // Tray hidden behind a chevron - tap it to show the tray icons
+  "group/tray-drawer": {
+    "orientation": "horizontal",
+    "drawer": {
+      "click-to-reveal": true,
+      "transition-duration": 250,
+      "transition-left-to-right": false,
+      "children-class": "tray-item",
+    },
+    "modules": ["custom/tray", "tray", "custom/tray-close"],
+  },
+
+  // ‹ shown while closed (hidden by style.css while open)
+  "custom/tray": {
+    "format": "<span alpha='60%' letter_spacing='2048'>\uf053</span>",
+    "tooltip-format": "Tap to show tray icons",
+  },
+
+  // › shown at the end of the open drawer, tap to close
+  "custom/tray-close": {
+    "format": "<span alpha='60%' letter_spacing='2048'>\uf054</span>",
+    "tooltip-format": "Tap to hide tray icons",
+  },
+
+  // ---------------------------------------------------------------
+  //  Right - modules
+  // ---------------------------------------------------------------
+  "cpu": {
+    "format": "<span alpha='60%' letter_spacing='2048'></span> {usage}%",
+    "interval": 3,
+    "tooltip-format": "CPU {usage}%\nLoad {load}",
+    "on-click": "ghostty --confirm-close-surface=false --class=local.tui.btop -e btop",
+  },
+
+  "memory": {
+    "format": "<span alpha='60%' letter_spacing='2048'></span> {used:0.1f}G",
+    "interval": 3,
+    "tooltip-format": "RAM {used:0.1f} / {total:0.1f} GiB  ({percentage}%)\nSwap {swapUsed:0.1f} / {swapTotal:0.1f} GiB",
+    "on-click": "ghostty --confirm-close-surface=false --class=local.tui.btop -e btop",
+  },
+
+  // Network speed (down / up)
+  "network#speed": {
+    "interface": "wlan0",
+    "interval": 2,
+    "format": "<span alpha='60%' letter_spacing='2048'>↓</span> {bandwidthDownBytes}  <span alpha='60%' letter_spacing='2048'>↑</span> {bandwidthUpBytes}",
+    "format-disconnected": "<span alpha='60%' letter_spacing='2048'>↓</span> –  <span alpha='60%' letter_spacing='2048'>↑</span> –",
+    "tooltip-format": "{ifname}  {ipaddr}\n↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
+    "on-click": "ghostty --confirm-close-surface=false --class=local.tui.btop -e btop",
+  },
+
+  // Keyboard layout (us / sk), CTRL + SPACE or click switches
+  "hyprland/language": {
+    // {} is replaced by format-<language>; no letter_spacing here, it
+    // makes this module's label collapse to "…"
+    "format": "{}",
+    "format-en": "US",
+    "format-sk": "SK",
+    "on-click": "hyprctl switchxkblayout all next",
+  },
+
+  "backlight": {
+    "format": "<span alpha='60%' letter_spacing='2048'></span> {percent}%",
+    "tooltip-format": "Brightness {percent}%",
+    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
+  },
+
+  "pulseaudio": {
+    "format": "<span alpha='60%' letter_spacing='2048'>{icon}</span> {volume}%",
+    // at 0% and muted only the icon
+    "states": { "zero": 0 },
+    "format-zero": "<span alpha='60%'>{icon}</span>",
+    "format-muted": "<span alpha='60%'></span>",
+    "format-icons": { "default": ["", "", ""] },
+    "tooltip-format": "{desc}\nVolume {volume}%",
+    "on-click": "pwvucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+  },
+
+  // on but not connected: only the icon
+  "bluetooth": {
+    "format": "<span alpha='60%'></span>",
+    "format-off": "<span alpha='60%' letter_spacing='2048'></span> off",
+    "format-disabled": "<span alpha='60%' letter_spacing='2048'></span> off",
+    "format-connected": "<span alpha='60%' letter_spacing='2048'></span> {device_alias}",
+    "format-connected-battery": "<span alpha='60%' letter_spacing='2048'></span> {device_alias} {device_battery_percentage}%",
+    "tooltip-format": "Bluetooth {status}\n{controller_alias}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}  {device_address}",
+    "on-click": "overskride",
+  },
+
+  // Wi-Fi name
+  "network#wifi": {
+    "interface": "wlan0",
+    "format-wifi": "<span alpha='60%' letter_spacing='2048'></span> {essid}",
+    "format-disconnected": "<span alpha='60%' letter_spacing='2048'></span> offline",
+    "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}",
+    "tooltip-format-disconnected": "Wi-Fi disconnected",
+    "on-click": "nmrs",
+  },
+
   "tray": {
-    "icon-size": 12,
-    "spacing": 12
-  }
-}
+    "icon-size": 15,
+    "spacing": 8,
+  },
 
+  "battery": {
+    "format": "<span alpha='60%' letter_spacing='2048'>{icon}</span> {capacity}%",
+    "format-charging": "<span alpha='60%' letter_spacing='2048'></span> {capacity}%",
+    "format-plugged": "<span alpha='60%' letter_spacing='2048'></span> {capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "states": { "warning": 25, "critical": 10 },
+    "tooltip-format": "Battery {capacity}%\n{timeTo}\n{power:0.1f} W",
+  },
+}

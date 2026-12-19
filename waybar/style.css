@@ -1,116 +1,226 @@
-@import "../omarchy/current/theme/waybar.css";
+/* ================================================================
+   WAYBAR - style
+   Monochrome: everything uses @fg, dimmed with alpha() for
+   inactive / off states.
+   Colours come from colors.css, a link to colors-dark.css or
+   colors-light.css switched by SUPER + SHIFT + M
+   ================================================================ */
+
+@import "colors.css";
 
 * {
-  background-color: rgba(0,0,0,0);
-  color: @foreground;
-  border: none;
-  border-radius: 0;
-  min-height: 0;
-  font-family: CaskaydiaMono Nerd Font;
-  font-size: 12px;
+    font-family: "JetBrainsMono Nerd Font Propo", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
 }
 
-
-#system-stats {
-  background-color: @background;
-  padding: 4px;
-  padding-left: 14px;
-  padding-right: 14px;
-  margin: 4px;
-  border-radius: 20px;
-}
-
-#system-tools {
-  background-color: @background;
-  padding: 4px;
-  padding-left: 14px;
-  padding-right: 14px;
-  margin: 4px;
-  border-radius: 20px;
-}
-
-#custom-weather {
-  background-color: @background;
-  padding: 4px;
-  padding-left: 14px;
-  padding-right: 14px;
-  margin: 4px;
-  border-radius: 20px;
-
-}
-.modules-left {
-  background-color: @background;
-  padding: 4px;
-  padding-left: 14px;
-  padding-right: 14px;
-  margin: 4px;
-  border-radius: 20px;
-}
-
-.modules-right {
-}
-
-#workspaces button {
-  all: initial;
-  padding: 0 6px;
-  margin: 0 1.5px;
-  min-width: 12px;
-}
-
-#workspaces button.empty {
-  opacity: 0.5;
-}
-
-#tray,
-#cpu,
-#backlight,
-#memmory,
-#temperature,
-#battery,
-#network,
-#bluetooth,
-#pulseaudio,
-#custom-omarchy,
-#custom-screenrecording-indicator,
-#custom-update {
-  min-width: 12px;
-  margin: 0 7.5px;
-}
-
-#custom-expand-icon {
-  margin-right: 7px;
+window#waybar {
+    background: @bg;
+    color: @fg;
 }
 
 tooltip {
-  padding: 2px;
-  background-color: @background;
+    background: @bg;
+    border: 1px solid alpha(@fg, 0.2);
+    border-radius: 6px;
 }
 
-#custom-update {
-  font-size: 10px;
+tooltip label {
+    color: @fg;
 }
 
-#clock {
-  margin-left: 8.75px;
-  background-color: @background;
-  padding: 4px;
-  padding-left: 14px;
-  padding-right: 14px;
-  margin: 4px;
-  border-radius: 20px;
-
+/* ---------------------------------------------------------------
+   Workspaces - active: solid number + thin line on top
+                others: 50% number, no line
+   --------------------------------------------------------------- */
+#custom-ws {
+    padding: 0 6px;
+    color: alpha(@fg, 0.5);
+    /* transparent line keeps numbers aligned with the active one */
+    border-top: 1px solid transparent;
 }
 
-.hidden {
-  opacity: 0;
+#custom-ws.w1 {
+    margin-left: 4px;
 }
 
-#custom-screenrecording-indicator {
-  min-width: 12px;
-  margin-left: 8.75px;
-  font-size: 10px;
+#custom-ws:hover {
+    color: @fg;
 }
 
-#custom-screenrecording-indicator.active {
-  color: #a55555;
+#custom-ws.active {
+    color: @fg;
+    border-top: 1px solid alpha(@fg, 0.5);
+}
+
+/* ---------------------------------------------------------------
+   Active window name - hover shows Close / Hide / Window instead
+   --------------------------------------------------------------- */
+/* Hovering swaps the title for the options:
+     enter  title fades out, then collapses; options fade in after it
+     leave  options go at once (drawer transition 0); title comes back
+            after a short delay and fades in
+   The min-width keeps the pointer inside the group when a long title
+   (max 50 chars) is wider than the options, otherwise it would flicker. */
+#window {
+    padding: 0 12px;
+    color: alpha(@fg, 0.8);
+    transition: padding 1ms linear 120ms;
+}
+
+#window label {
+    opacity: 1;
+    transition: font-size 1ms linear 120ms, opacity 120ms ease-out 120ms;
+}
+
+/* 6 + the options' own 6px = the title's 12px, so Close starts where the title did */
+#active-window:hover #window {
+    padding: 0 0 0 6px;
+}
+
+#active-window:hover #window label {
+    font-size: 0;
+    opacity: 0;
+    transition: opacity 120ms ease-in, font-size 1ms linear 120ms;
+}
+
+#active-window:hover {
+    min-width: 420px;
+}
+
+#custom-win-close,
+#custom-win-hide,
+#custom-win-window {
+    padding: 0 6px;
+    opacity: 0;
+}
+
+#active-window:hover #custom-win-close,
+#active-window:hover #custom-win-hide,
+#active-window:hover #custom-win-window {
+    opacity: 1;
+    transition: opacity 120ms ease-out 140ms;
+}
+
+/* ---------------------------------------------------------------
+   Right side - groups (extras | controls | connections | battery)
+   No extra spacing between groups, so every gap is the same
+   --------------------------------------------------------------- */
+#battery {
+    padding: 0 6px;
+    margin-right: 8px;
+}
+
+/* modules inside a group */
+#custom-system,
+#custom-tray,
+#custom-tray-close,
+#cpu,
+#memory,
+#network,
+#language,
+#backlight,
+#pulseaudio,
+#bluetooth,
+#tray {
+    padding: 0 6px;
+}
+
+/* Tray chevron: while the drawer is open (:hover = open state),
+   hide the ‹ so only the › at the end of the drawer shows */
+#tray-drawer:hover #custom-tray {
+    font-size: 0;
+    padding: 0;
+}
+
+/* time and date are separate modules (they open different apps); the gap
+   between them is two monospace spaces wide, as when they were one label */
+#clock.time {
+    padding-right: 0;
+    margin-right: 14px;
+}
+
+#clock.date {
+    padding-left: 0;
+}
+
+/* Media: album cover */
+/* margins on the picture itself, so nothing is left behind when the module
+   hides (an empty margin would push the clock off centre) */
+#image.media-cover image {
+    margin: 0 12px 0 4px;
+    border-radius: 4px;
+}
+
+/* the spacer on the other side of the clock is as wide as the cover
+   (4 + 14 + 12 = 30px) so the clock stays centred */
+#custom-media-spacer {
+    min-width: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+/* Notification bell, left of the clock */
+/* Weather right of the date, no spacer: time + date + weather are centred
+   together. No right padding, so the group's box ends where its text ends */
+#custom-weather {
+    padding: 0 0 0 12px;
+}
+
+/* fixed width (22 + 6 - 6 = 22px): custom-bell-spacer mirrors it. The
+   negative left margin pulls the bell towards the cover (whose right margin
+   is sized for the gap to the clock when there is no bell) */
+#custom-notification {
+    min-width: 22px;
+    padding: 0;
+    margin: 0 6px 0 -6px;
+}
+
+#custom-bell-spacer {
+    min-width: 22px;
+    padding: 0;
+    margin: 0;
+}
+
+/* Off / muted / disconnected states are dimmed, not coloured */
+#pulseaudio.muted,
+#bluetooth.off,
+#bluetooth.disabled,
+#network.disconnected {
+    color: alpha(@fg, 0.5);
+}
+
+/* Low battery: bold, critical: blinks */
+#battery.warning:not(.charging) {
+    font-weight: 800;
+}
+
+@keyframes blink {
+    to { color: alpha(@fg, 0.3); }
+}
+
+#battery.critical:not(.charging) {
+    font-weight: 800;
+    animation: blink 1s steps(2) infinite;
+}
+
+/* Agent mode robot, left of the keyboard layout. Bright = awake and an agent
+   is working (or mode on), medium = intelligent mode counting down after the
+   last response, dim = off or intelligent mode with nothing to wait for */
+#custom-agent-mode {
+    padding: 0 6px;
+    font-size: 15px;
+    color: alpha(@fg, 0.4);
+}
+
+#custom-agent-mode.on,
+#custom-agent-mode.smart-working {
+    color: @fg;
+}
+
+#custom-agent-mode.smart-grace {
+    color: alpha(@fg, 0.7);
 }

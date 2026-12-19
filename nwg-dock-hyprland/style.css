@@ -1,0 +1,47 @@
+/* ================================================================
+   NWG-DOCK - style
+   Monochrome like Waybar: everything uses @fg, dimmed with alpha().
+   Colours come from colors.css, a link to colors-dark.css or
+   colors-light.css switched by SUPER + SHIFT + M
+   ================================================================ */
+
+@import "colors.css";
+
+window {
+    background: @bg;
+    border: 1px solid alpha(@fg, 0.10);
+    border-radius: 10px;
+}
+
+#box {
+    padding: 3px;
+}
+
+button, image {
+    background: none;
+    border-style: none;
+    box-shadow: none;
+    color: @fg;
+}
+
+/* transparent line keeps icons aligned with the active one */
+button {
+    padding: 5px; /* 20px icons + 5px = same button size as 24px + 3px */
+    margin: 0 1px;
+    border-radius: 6px;
+    border-bottom: 2px solid transparent;
+    font-size: 11px;
+}
+
+button:hover {
+    background: alpha(@fg, 0.10);
+}
+
+button:focus {
+    box-shadow: none;
+}
+
+/* App of the focused window: thin line under the icon */
+#active {
+    border-bottom: 2px solid alpha(@fg, 0.5);
+}
